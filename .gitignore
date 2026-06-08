@@ -1,0 +1,16 @@
+# Personal secrets — never commit. These live in ~/.config/google-docs-reader/,
+# but guard against accidental copies in the repo too.
+credentials.json
+client_secret*.json
+token.json
+*.key.json
+service-account*.json
+
+# Local environment / build cruft
+.venv/
+__pycache__/
+*.pyc
+
+# Scratch files from skill development
+plan.html
+MANUAL_TEST.md
