@@ -22,11 +22,13 @@ else — see [`references/setup.md`](references/setup.md) for the full walkthrou
 2. **Place the OAuth client file** (from the setup step below) into
    `~/.config/google-docs-reader/`. The filename doesn't matter — the raw
    `client_secret_….json` from Google works as-is (no rename needed).
-3. **Log in once:**
+3. **Log in once** — in your own terminal:
    ```bash
-   python3 "$CLAUDE_PLUGIN_ROOT/scripts/gdocs.py" login
+   python3 ~/.claude/plugins/marketplaces/claude-skills/google-docs-reader/scripts/gdocs.py login
    ```
-   Approve in the browser with your Google account.
+   A browser opens — approve with your Google account. (That path is where
+   Claude Code clones the marketplace. The `$CLAUDE_PLUGIN_ROOT` shortcut you'll
+   see elsewhere only resolves *inside* Claude Code, not in a plain shell.)
 
 Then just talk to your agent: *"Read this Google Doc and summarize the decisions:
 https://docs.google.com/document/d/…"* — the skill triggers automatically.

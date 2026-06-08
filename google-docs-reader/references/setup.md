@@ -20,13 +20,19 @@ one person does the setup once and shares the client file with everyone else.
    The filename doesn't matter — the raw `client_secret_….json` Google produces
    works as-is, and so does `credentials.json` if it was renamed. (Advanced: you
    can instead point `GDOCS_OAUTH_CLIENT` at any path.)
-3. Sign in:
+3. Sign in — run this in your own terminal:
    ```bash
-   python3 "$CLAUDE_PLUGIN_ROOT/scripts/gdocs.py" login
+   python3 ~/.claude/plugins/marketplaces/claude-skills/google-docs-reader/scripts/gdocs.py login
    ```
    A browser opens — approve access with your Google account. Done.
 
 After that, just ask your AI agent to read a Google Doc and it works.
+
+> Why this path? Claude Code clones the marketplace to
+> `~/.claude/plugins/marketplaces/<marketplace-name>/<skill>/`. The
+> `$CLAUDE_PLUGIN_ROOT` variable the skill uses internally is only set *inside*
+> Claude Code's runtime, so it's empty in a normal shell — use the explicit path
+> above when running `login` yourself.
 
 > WSL note: the login uses a `localhost` callback, which Windows forwards to
 > WSL automatically. If the browser doesn't open on its own, copy the printed

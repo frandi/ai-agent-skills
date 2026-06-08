@@ -86,22 +86,30 @@ When unsure, start with `md`.
 ## Authentication — the one thing the user must do
 
 Reading requires the user to be signed in. The script auto-detects credentials,
-but the **first time** on a machine the user runs a one-time login:
+but the **first time** on a machine the user must run a one-time login. Login
+opens a browser for Google consent, so it has to be the human — **don't try to
+complete it yourself.** Crucially, the user runs it in *their own* terminal,
+where `$CLAUDE_PLUGIN_ROOT` is NOT set (it only exists inside your runtime). Give
+them the explicit installed path instead:
 
 ```bash
-python3 "$GDOCS" login
+python3 ~/.claude/plugins/marketplaces/claude-skills/google-docs-reader/scripts/gdocs.py login
 ```
 
-This opens a browser for Google consent and caches a token. After that, all
-commands work without prompting.
+(If that path doesn't exist, find it with
+`find ~/.claude/plugins -name gdocs.py`.) After they approve in the browser, the
+token is cached and every command works without prompting.
 
-If a command instead prints an auth error, it means no credentials are set up
-yet. Relay the script's message: the user needs an OAuth client file dropped
-into `~/.config/google-docs-reader/` (the script auto-detects `credentials.json`
-or Google's raw `client_secret*.json` — no rename needed), then to run `login`.
-Full setup is in `references/setup.md` — point the user there rather than
-improvising. Because login needs a human at a browser, **don't try to complete
-it yourself** — ask the user to run `login` once, then continue.
+If a command prints an auth error, no credentials are set up yet. Relay the
+script's message: the user needs an OAuth client file dropped into
+`~/.config/google-docs-reader/` (the script auto-detects `credentials.json` or
+Google's raw `client_secret*.json` — no rename needed), then to run the `login`
+command above. Full setup is in `references/setup.md` — point the user there
+rather than improvising, then continue once they confirm login succeeded.
+
+Note: your own `read`/`search`/etc. calls (via `$GDOCS` above) work fine once the
+user has logged in — the cached token lives in `~/.config/google-docs-reader/`
+and is shared across both invocation paths.
 
 ## Handling common errors
 
