@@ -1,8 +1,0 @@
-{
-  "name": "google-docs-reader",
-  "description": "Read and find Google Docs from your AI agent via the Google Docs/Drive API. Bundles a self-bootstrapping helper script and OAuth login.",
-  "version": "0.1.1",
-  "author": {
-    "name": "Frandi Dwijayanto"
-  }
-}

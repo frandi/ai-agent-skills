@@ -14,17 +14,17 @@ else — see [`references/setup.md`](references/setup.md) for the full walkthrou
 
 > Prerequisite: Python with venv/pip — `sudo apt install -y python3-venv python3-pip`
 
-1. **Install the skill** in Claude Code:
+1. **Install the skills** in Claude Code:
    ```
    /plugin marketplace add frandi/ai-agent-skills
-   /plugin install google-docs-reader@claude-skills
+   /plugin install ai-agent-skills@ai-agent-skills
    ```
 2. **Place the OAuth client file** (from the setup step below) into
    `~/.config/google-docs-reader/`. The filename doesn't matter — the raw
    `client_secret_….json` from Google works as-is (no rename needed).
 3. **Log in once** — in your own terminal:
    ```bash
-   python3 ~/.claude/plugins/marketplaces/claude-skills/google-docs-reader/scripts/gdocs.py login
+   python3 ~/.claude/plugins/marketplaces/ai-agent-skills/skills/google-docs-reader/scripts/gdocs.py login
    ```
    A browser opens — approve with your Google account. (That path is where
    Claude Code clones the marketplace. The `$CLAUDE_PLUGIN_ROOT` shortcut you'll
@@ -65,10 +65,11 @@ Read-only scopes only — the skill cannot modify or delete documents.
 
 ## Layout
 
+This skill is one of several bundled in the `ai-agent-skills` plugin; it lives
+under `skills/google-docs-reader/` in that repo.
+
 ```
-google-docs-reader/
-├── .claude-plugin/
-│   └── plugin.json          # this plugin's manifest
+skills/google-docs-reader/
 ├── README.md                # ← you are here (skill-specific docs)
 ├── SKILL.md                 # the skill (triggers + workflow)
 ├── references/
@@ -78,11 +79,14 @@ google-docs-reader/
     └── requirements.txt
 ```
 
+The plugin manifest (`.claude-plugin/plugin.json`) and marketplace catalog live
+at the repo root, shared across all skills.
+
 ## Updating
 
-Push changes and bump `version` in
-[`.claude-plugin/plugin.json`](.claude-plugin/plugin.json). Users pick up the
-update with `/plugin marketplace update claude-skills`.
+Push changes and bump `version` in the plugin manifest
+([`../../.claude-plugin/plugin.json`](../../.claude-plugin/plugin.json)). Users
+pick up the update with `/plugin marketplace update ai-agent-skills`.
 
 ## Security notes
 

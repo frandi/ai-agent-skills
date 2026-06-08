@@ -31,13 +31,14 @@ dedicated docx / pdf / xlsx skills instead.
 
 ## Locating the script
 
-The helper is at `scripts/gdocs.py` in this plugin. When installed as a plugin,
-its absolute path is `${CLAUDE_PLUGIN_ROOT}/scripts/gdocs.py` — prefer that env
-var so the path is correct regardless of where the user's session is rooted.
+The helper lives at `skills/google-docs-reader/scripts/gdocs.py` within the
+plugin. When installed, its absolute path is
+`${CLAUDE_PLUGIN_ROOT}/skills/google-docs-reader/scripts/gdocs.py` — prefer that
+env var so the path is correct regardless of where the user's session is rooted.
 Define a shorthand once per session:
 
 ```bash
-GDOCS="$CLAUDE_PLUGIN_ROOT/scripts/gdocs.py"   # falls back to scripts/gdocs.py if unset
+GDOCS="$CLAUDE_PLUGIN_ROOT/skills/google-docs-reader/scripts/gdocs.py"
 ```
 
 The script **self-installs its Python dependencies** into an isolated
@@ -93,7 +94,7 @@ where `$CLAUDE_PLUGIN_ROOT` is NOT set (it only exists inside your runtime). Giv
 them the explicit installed path instead:
 
 ```bash
-python3 ~/.claude/plugins/marketplaces/claude-skills/google-docs-reader/scripts/gdocs.py login
+python3 ~/.claude/plugins/marketplaces/ai-agent-skills/skills/google-docs-reader/scripts/gdocs.py login
 ```
 
 (If that path doesn't exist, find it with

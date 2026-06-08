@@ -1,14 +1,14 @@
 {
-  "name": "claude-skills",
+  "name": "ai-agent-skills",
   "owner": {
     "name": "Frandi Dwijayanto"
   },
-  "description": "A marketplace of reusable Claude Code skills.",
+  "description": "A collection of reusable skills for AI agents.",
   "plugins": [
     {
-      "name": "google-docs-reader",
-      "source": "./google-docs-reader",
-      "description": "Read and find Google Docs via the Google Docs/Drive API."
+      "name": "ai-agent-skills",
+      "source": "./",
+      "description": "Reusable AI-agent skills. Includes google-docs-reader (read & find Google Docs)."
     }
   ]
 }

@@ -22,14 +22,14 @@ one person does the setup once and shares the client file with everyone else.
    can instead point `GDOCS_OAUTH_CLIENT` at any path.)
 3. Sign in — run this in your own terminal:
    ```bash
-   python3 ~/.claude/plugins/marketplaces/claude-skills/google-docs-reader/scripts/gdocs.py login
+   python3 ~/.claude/plugins/marketplaces/ai-agent-skills/skills/google-docs-reader/scripts/gdocs.py login
    ```
    A browser opens — approve access with your Google account. Done.
 
 After that, just ask your AI agent to read a Google Doc and it works.
 
 > Why this path? Claude Code clones the marketplace to
-> `~/.claude/plugins/marketplaces/<marketplace-name>/<skill>/`. The
+> `~/.claude/plugins/marketplaces/<marketplace-name>/`, mirroring the repo. The
 > `$CLAUDE_PLUGIN_ROOT` variable the skill uses internally is only set *inside*
 > Claude Code's runtime, so it's empty in a normal shell — use the explicit path
 > above when running `login` yourself.
